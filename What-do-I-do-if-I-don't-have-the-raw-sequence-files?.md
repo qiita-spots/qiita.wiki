@@ -6,41 +6,28 @@ In order to ensure a direct comparability between studies, Qiita enforces the us
 
 In this example we assume we are working with 3 samples, each of which has a separate sequence file for the forward, reverse and index (or barcode) reads. Our samples are named `Sample_1`, `Sample_2` and `Sample_3`.
 
-If the sequences you are trying to process come in per sample FASTQ files, first make sure you decompress them:
+We need the files to be single sample uncompressed FASTQs, and all of them should be in a single folder, for example `fastqs`. The following steps assume you are inside `fastqs`.
+
+First thing is to extract the barcodes from the sequence files and store them in a per-sample location:
 
 ```bash
-# assumes you are in a directory with *.tar.gz reads files
-for i in `ls *.tar.gz`; do tar zxvf $i; done
-
-# assmes you have per sample directories with the barcodes in each directory
-for i in `ls Sample_*/*.bz2`; do bunzip2 $i; done
-```
-
-Next step is to extract the barcodes from the sequence files and store them in a per-sample location:
-
-```bash
-extract_barcodes.py -f Sample_1/10538_GACCGTAAACTC_L001_R1_001.fastq -c barcode_in_label --bc1_len 12 -o Sample_1/barcode
-
-extract_barcodes.py -f Sample_2/4607_ACAAAGGCCCTG_L001_R1_001.fastq -c barcode_in_label --bc1_len 12 -o Sample_2/barcode
-
-extract_barcodes.py -f Sample_3/11924_TGTAACGCCAAC_L001_R1_001.fastq -c barcode_in_label --bc1_len 12 -o Sample_3/barcode
+for i in `ls fastqs/*.fastq`; do extract_barcodes.py -f ${i} -c barcode_in_label --bc1_len "length_of_your_barcode" -o barcodes/${i}; done
 ```
 
 Once we have all the barcode files we should concatenate them into a single `barcodes.fastq` file.
 
 ```bash
-cat Sample_*/barcode/* > barcodes.fastq
+cat barcode/*/* > barcodes.fastq
 ```
 
-To create the forward reads file `forward.fastq` and the reverse reads file `reverse.fastq`, we just need to concatenate the files that we decompressed in our initial step.
+To create the forward reads file `forward.fastq` and the reverse reads file `reverse.fastq`, we just need to concatenate the files. In the following example we assume all of our forward reads are in a folder named `forward` and all of our reverse reads are in a folder named `reverse`:
 
 ```bash
-cat Sample_1/AG-10538_GACCGTAAACTC_L001_R1_001.fastq Sample_2/AG-4607_ACAAAGGCCCTG_L001_R1_001.fastq Sample_3/AG.11924_TGTAACGCCAAC_L001_R1_001.fastq > forward.fastq
-
-cat Sample_1/AG-10538_GACCGTAAACTC_L001_R2_001.fastq Sample_2/AG-4607_ACAAAGGCCCTG_L001_R2_001.fastq Sample_3/AG.11924_TGTAACGCCAAC_L001_R2_001.fastq > reverse.fastq
+cat forward/*.fastq > forward.fastq
+cat reverse/*.fastq > reverse.fastq
 ```
 
-While you don't have to compress the generated files, it will make data transfer and storage more convenient, the preferred compression format to use is `gzip`:
+While you don't have to compress the generated files, it will make data transfer and storage more convenient, the preferred compression program to use is `gzip`:
 
 ```bash
 # this compress barcodes.fastq, forward.fastq and reverse.fastq and create
