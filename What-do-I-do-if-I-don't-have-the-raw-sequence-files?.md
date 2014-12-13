@@ -4,7 +4,7 @@ In order to ensure a direct comparability between studies, Qiita enforces the us
 
 # Per sample FASTQ files
 
-In this example we assume we are working with uncompressed per-sample FASTQ files, thus before we begin, we have to make sure that we separate the data in two folders `forward` for forward reads and `reverse` for the reverse reads. There are some sequencing protocols that will not yield reverse reads, so don't worry if you don't have them and feel free to ignore the steps referring to the reverse reads.
+In this example we assume we are working with uncompressed per-sample FASTQ files, thus before we begin, we have to make sure that we separate the data in two folders `forward` for forward reads and `reverse` for the reverse reads. **Note** that there are some sequencing protocols that will not yield reverse reads, so don't worry if you don't have them and feel free to ignore the steps referring to the reverse reads.
 
 First thing is to extract the barcodes from the sequence files and store them in a per-sample location:
 
