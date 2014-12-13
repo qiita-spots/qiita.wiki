@@ -1,10 +1,10 @@
-In order to ensure a direct comparability between studies, Qiita enforces the usage of raw data files as the main input file, that is of the sequence files as they come out of the sequencing instrument, however there are many reasons why this is not always possible and thus we've created the following guides to help you overcome this limitation and be able to use Qiita to process your data files.
+In order to ensure a direct comparability between studies, Qiita enforces the usage of raw data files as the main input file, this is, sequence files as they come out of the sequencing instrument. However there are many reasons why this is not always possible and thus we've created the following guides to help you overcome this limitation and be able to use Qiita to process your data files.
 
 **Please note that most of these guides assume you have a working [QIIME](http://www.qiime.org) installation and basic knowledge on the usage of the command line**.
 
 # Per sample FASTQ files
 
-In this example we assume we are working with uncompressed per-sample FASTQ files, thus before we begin, we have to make sure that we separate the data in two folders `forward` for forward reads and `reverse` for the reverse reads. **Note** that there are some sequencing protocols that will not yield reverse reads, so don't worry if you don't have them and feel free to ignore the steps referring to the reverse reads.
+In this example we assume we are working with uncompressed per-sample FASTQ files. Thus before we begin, we have to make sure that we separate the data in two folders `forward` for forward reads and `reverse` for the reverse reads. **Note** that there are some sequencing protocols that will not yield reverse reads, so don't worry if you don't have them and feel free to ignore the steps referring to the reverse reads.
 
 First thing is to extract the barcodes from the sequence files and store them in a per-sample location:
 
@@ -25,7 +25,7 @@ cat forward/*.fastq > forward.fastq
 cat reverse/*.fastq > reverse.fastq
 ```
 
-While you don't have to compress the generated files, it will make data transfer and storage more convenient, the preferred compression program to use is `gzip`:
+While you don't have to compress the generated files, it will make data transfer and storage more convenient, the preferred and only supported compression program to use is `gzip`:
 
 ```bash
 # this compress barcodes.fastq, forward.fastq and reverse.fastq and create
