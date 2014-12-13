@@ -4,14 +4,12 @@ In order to ensure a direct comparability between studies, Qiita enforces the us
 
 # Per sample FASTQ files
 
-In this example we assume we are working with 3 samples, each of which has a separate sequence file for the forward, reverse and index (or barcode) reads. Our samples are named `Sample_1`, `Sample_2` and `Sample_3`.
-
-We need the files to be single sample uncompressed FASTQs, and all of them should be in a single folder, for example `fastqs`. The following steps assume you are inside `fastqs`.
+In this example we assume we are working with uncompressed per-sample FASTQ files, thus before we begin, we have to make sure that we separate the data in two folders `forward` for forward reads and `reverse` for the reverse reads. There are some sequencing protocols that will not yield reverse reads, so don't worry if you don't have them and feel free to ignore the steps referring to the reverse reads.
 
 First thing is to extract the barcodes from the sequence files and store them in a per-sample location:
 
 ```bash
-for i in `ls fastqs/*.fastq`; do extract_barcodes.py -f ${i} -c barcode_in_label --bc1_len "length_of_your_barcode" -o barcodes/${i}; done
+for i in `ls forward/*.fastq`; do extract_barcodes.py -f ${i} -c barcode_in_label --bc1_len "length_of_your_barcode" -o barcodes/${i}; done
 ```
 
 Once we have all the barcode files we should concatenate them into a single `barcodes.fastq` file.
