@@ -14,10 +14,10 @@ gail.ackermann@colorado.edu (for for help with metadata formatting)
 
 We support the following browsers:
 
-*Chrome version 39 and newer
-*Firefox version 34 and newer
-*Safari version 7 and newer
-*Internet Explorer version 10 and newer
+- Chrome version 39 and newer
+- Firefox version 34 and newer
+- Safari version 7 and newer
+- Internet Explorer version 10 and newer
 
 While the site is accessible with other browsers (Opera, etc) we make no claims to usability.
 
