@@ -3,17 +3,19 @@
 Required fields
 ---------------
 
-* ``sample_name`` (primary key, must be unique)
-* ``sample_type`` (free text)
-* ``description`` (free text)
-* ``collection_timestamp`` (mm/dd/yy hh:mm) time must be in 24-hour format
-* ``has_physical_specimen`` [y/n] is there still physical sample (e.g., soil, not DNA) available? 
-* ``has_extracted_data`` [y/n] we interpret this as meaning that DNA has already been extracted for this sample
-* ``physical_location`` (free text: where would you go to find physical sample or DNA, regardless of whether it is still available or not?)
-* ``latitude`` :small_orange_diamond: where sample was collected in [decimal degrees](http://en.wikipedia.org/wiki/Decimal_degrees) [map for illustrative purposes](http://mapserver.org/mapfile/grid.html#example1-grid-displaying-degrees)
-* ``longitude`` :small_orange_diamond: where sample was collected in [decimal degrees](http://en.wikipedia.org/wiki/Decimal_degrees) [map for illustrative purposes](http://mapserver.org/mapfile/grid.html#example1-grid-displaying-degrees)
-* ``host_subject_id`` (free text) an identifier for the "host"; should be specific to a host, and can be a one-to-many relationship with samples. If this is not a host-associated study, this can be an identifier for a replicate, or can be the same as ``sample_name``. 
-* ``required_sample_info_status`` [in_preparation, received, running, completed] controlled vocabulary describing the current status of the sequencing; *in_preparation*: in the process of collecting samples; *received*: samples have been received at the sequencing center; *running*: the sequencing run is in process; *completed*: sequencing has been completed
+| Field name | Format | Description |
+|------------|--------|-------------|
+| ``sample_name`` | free text with restrictions :small_red_triangle_down: | the primary key, must be unique |
+| ``sample_type`` | free text | description of the type of sample |
+| ``description`` | free text | description of the sample |
+| ``collection_timestamp`` | mm/dd/yy hh:mm :red_circle: | date and time with time in 24-hour format |
+| ``has_physical_specimen`` | ``y`` or ``n`` | is there still physical sample (e.g., soil, not DNA) available? |
+| ``has_extracted_data`` | ``y`` or ``n`` | has DNA already been extracted for this sample? |
+| ``physical_location`` | free text | where you would go to find physical sample or DNA, regardless of whether it is still available or not |
+| ``latitude`` | [decimal degrees](http://en.wikipedia.org/wiki/Decimal_degrees) :small_orange_diamond: | latitude where sample was collected |
+| ``longitude``  | [decimal degrees](http://en.wikipedia.org/wiki/Decimal_degrees) :small_orange_diamond: | longitude where sample was collected |(http://mapserver.org/mapfile/grid.html#example1-grid-displaying-degrees) |
+| ``host_subject_id`` | free text | an identifier for the "host"; should be specific to a host, and can be a one-to-many relationship with samples. If this is not a host-associated study, this can be an identifier for a replicate, or can be the same as ``sample_name`` |
+| ``required_sample_info_status`` | ``in_preparation`` or ``received`` or ``running`` or ``completed`` | the current status of the sequencing: *in_preparation*: in the process of collecting samples; *received*: samples have been received at the sequencing center; *running*: the sequencing run is in process; *completed*: sequencing has been completed |
 
 # prep template
 
@@ -33,6 +35,10 @@ Required fields
 * ``center_project_name`` (free text) The project name, as used by the sequencing center. 
 
 # Footnotes
+
+:small_red_triangle_down: Allowed characters are alphabetic ``[A-Za-z]``, numeric ``[0-9]``, and periods ``.``.  
+
+:red_circle: This format may change, follow [issue #954](https://github.com/biocore/qiita/issues/954) for details.
 
 :small_orange_diamond:  Currently, this must have a decimal point, so ``40.0`` is ok, but ``40`` is not ok. We may relax this restriction, follow [issue #938](https://github.com/biocore/qiita/issues/938) to track progress on this.
 
