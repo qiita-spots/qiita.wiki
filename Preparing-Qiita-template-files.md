@@ -11,8 +11,8 @@ Required fields
 * ``has_physical_specimen`` [y/n] is there still physical sample (e.g., soil, not DNA) available? 
 * ``has_extracted_data`` [y/n] we interpret this as meaning that DNA has already been extracted for this sample
 * ``physical_location`` (free text: where would you go to find physical sample or DNA, regardless of whether it is still available or not?)
-* ``latitude`` where sample was collected in [decimal degrees](http://en.wikipedia.org/wiki/Decimal_degrees)
-* ``longitude`` where sample was collected in [decimal degrees](http://en.wikipedia.org/wiki/Decimal_degrees)
+* ``latitude`` where sample was collected in [decimal degrees](http://en.wikipedia.org/wiki/Decimal_degrees) [map for illustrative purposes](http://mapserver.org/mapfile/grid.html#example1-grid-displaying-degrees) Currently, this must have a decimal point, so ``40.0`` is ok, but ``40`` is not ok. We may relax this restriction, follow [issue #938](https://github.com/biocore/qiita/issues/938) to track progress on this.
+* ``longitude`` where sample was collected in [decimal degrees](http://en.wikipedia.org/wiki/Decimal_degrees) [map for illustrative purposes](http://mapserver.org/mapfile/grid.html#example1-grid-displaying-degrees) Currently, this must have a decimal point, so ``40.0`` is ok, but ``40`` is not ok. We may relax this restriction, follow [issue #938](https://github.com/biocore/qiita/issues/938) to track progress on this.
 * ``host_subject_id`` (free text) an identifier for the "host"; should be specific to a host, and can be a one-to-many relationship with samples. If this is not a host-associated study, this can be an identifier for a replicate, or can be the same as ``sample_name``. 
 * ``required_sample_info_status`` [in_preparation, received, running, completed] controlled vocabulary describing the current status of the sequencing; *in_preparation*: in the process of collecting samples; *received*: samples have been received at the sequencing center; *running*: the sequencing run is in process; *completed*: sequencing has been completed
 
