@@ -26,3 +26,11 @@ Required fields
  * ``barcode`` IUPAC characters indicating the barcode sequence
  * ``primer`` IUPAC characters indicating the primer sequence (this is usually the forward primer)
  * ``linker`` IUPAC characters indicating the linker sequence (the linker sequence associated with the ``primer`` entry above)
+* ``emp_status`` [EMP / NOT_EMP / EMP_Processed] EMP: samples are prepared and sequenced as part of the [Earth Microbiome Project (EMP)](www.earthmicrobiome.org); NOT_EMP: samples are not prepared and sequenced as part of the EMP; EMP_Processed: samples are not prepared and sequenced as part of the EMP, but did use the [EMP protocols for extraction and sequencing](http://www.earthmicrobiome.org/emp-standard-protocols/). We may revisit have this as a required field. You can follow [issue #941](https://github.com/biocore/qiita/issues/941) for updates on this.
+* ``center_name`` free text: name of sequencing facility
+* ``run_prefix`` free text: name of your sequence file without the suffix (for example, ``seqs.fna`` becomes ``seqs``, and ``my-data.fastq`` becomes ``my-data``) We may revisit have this as a required field. You can follow [issue #941](https://github.com/biocore/qiita/issues/941) for updates on this.
+* ``platform``
+* ``library_construction_protocol``
+* ``experiment_design_description``
+* ``center_project_name``
+
