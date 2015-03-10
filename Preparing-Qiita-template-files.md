@@ -13,7 +13,7 @@ This file is used during diversity analysis and EBI submissions.
 
 | Field name | Format | Description | Notes | Required for |
 |------------|--------|-------------|-------|--------------|
-| ``sample_name`` | free text with restrictions | The primary key, must be unique. | :small_red_triangle_down: | S |
+| ``sample_name`` | free text with restrictions | The primary key, must be unique. | :small_red_triangle_down: | S, NC |
 | ``sample_type`` | free text | Description of the type of sample. | | D |
 | ``description`` | free text | Description of the sample. | | D |
 | ``collection_timestamp`` | ``mm/dd/yy hh:mm`` | Date and time with time in 24-hour format. | :black_small_square:  | E |
