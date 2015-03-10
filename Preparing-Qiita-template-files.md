@@ -27,12 +27,13 @@ Required fields
 * ``emp_status`` [EMP / NOT_EMP / EMP_Processed] :small_blue_diamond: EMP: samples are prepared and sequenced as part of the [Earth Microbiome Project (EMP)](www.earthmicrobiome.org); NOT_EMP: samples are not prepared and sequenced as part of the EMP; EMP_Processed: samples are not prepared and sequenced as part of the EMP, but did use the [EMP protocols for extraction and sequencing](http://www.earthmicrobiome.org/emp-standard-protocols/).
 * ``center_name`` free text: name of sequencing facility
 * ``run_prefix`` :small_blue_diamond: free text: name of your sequence file without the suffix (for example, ``seqs.fna`` becomes ``seqs``, and ``my-data.fastq`` becomes ``my-data``)
-* ``platform``
-* ``library_construction_protocol``
+* ``platform`` [Illumina / FLX / Titanium ] : Illumina: sequencing data was generated on an Illumina platform; FLX: sequencing data was generated with 454 FLX; Titanium: sequencing data was generated with 454 Titanium. 
+* ``library_construction_protocol`` (free text) brief description or reference to the protocol that was used for preparing this amplicon libraries, usually this includes what genomic region was targeted such as *16S*, *ITS*, *18S*, etc., 
 * ``experiment_design_description``
 * ``center_project_name``
 
-# Notes
+# Footnotes
+
 :small_orange_diamond:  Currently, this must have a decimal point, so ``40.0`` is ok, but ``40`` is not ok. We may relax this restriction, follow [issue #938](https://github.com/biocore/qiita/issues/938) to track progress on this.
 
 :small_blue_diamond: We may revisit having this as a required field. You can follow [issue #941](https://github.com/biocore/qiita/issues/941) for updates on this.
