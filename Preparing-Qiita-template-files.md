@@ -1,5 +1,4 @@
-sample template
-===============
+# sample template
 
 Required fields
 ---------------
@@ -11,13 +10,12 @@ Required fields
 * ``has_physical_specimen`` [y/n] is there still physical sample (e.g., soil, not DNA) available? 
 * ``has_extracted_data`` [y/n] we interpret this as meaning that DNA has already been extracted for this sample
 * ``physical_location`` (free text: where would you go to find physical sample or DNA, regardless of whether it is still available or not?)
-* ``latitude`` where sample was collected in [decimal degrees](http://en.wikipedia.org/wiki/Decimal_degrees) [map for illustrative purposes](http://mapserver.org/mapfile/grid.html#example1-grid-displaying-degrees) Currently, this must have a decimal point, so ``40.0`` is ok, but ``40`` is not ok. We may relax this restriction, follow [issue #938](https://github.com/biocore/qiita/issues/938) to track progress on this.
-* ``longitude`` where sample was collected in [decimal degrees](http://en.wikipedia.org/wiki/Decimal_degrees) [map for illustrative purposes](http://mapserver.org/mapfile/grid.html#example1-grid-displaying-degrees) Currently, this must have a decimal point, so ``40.0`` is ok, but ``40`` is not ok. We may relax this restriction, follow [issue #938](https://github.com/biocore/qiita/issues/938) to track progress on this.
+* ``latitude`` :small_orange_diamond: where sample was collected in [decimal degrees](http://en.wikipedia.org/wiki/Decimal_degrees) [map for illustrative purposes](http://mapserver.org/mapfile/grid.html#example1-grid-displaying-degrees)
+* ``longitude`` :small_orange_diamond: where sample was collected in [decimal degrees](http://en.wikipedia.org/wiki/Decimal_degrees) [map for illustrative purposes](http://mapserver.org/mapfile/grid.html#example1-grid-displaying-degrees)
 * ``host_subject_id`` (free text) an identifier for the "host"; should be specific to a host, and can be a one-to-many relationship with samples. If this is not a host-associated study, this can be an identifier for a replicate, or can be the same as ``sample_name``. 
 * ``required_sample_info_status`` [in_preparation, received, running, completed] controlled vocabulary describing the current status of the sequencing; *in_preparation*: in the process of collecting samples; *received*: samples have been received at the sequencing center; *running*: the sequencing run is in process; *completed*: sequencing has been completed
 
-prep template
-=============
+# prep template
 
 Required fields
 ---------------
@@ -26,11 +24,15 @@ Required fields
  * ``barcode`` IUPAC characters indicating the barcode sequence
  * ``primer`` IUPAC characters indicating the primer sequence (this is usually the forward primer)
  * ``linker`` IUPAC characters indicating the linker sequence (the linker sequence associated with the ``primer`` entry above)
-* ``emp_status`` [EMP / NOT_EMP / EMP_Processed] EMP: samples are prepared and sequenced as part of the [Earth Microbiome Project (EMP)](www.earthmicrobiome.org); NOT_EMP: samples are not prepared and sequenced as part of the EMP; EMP_Processed: samples are not prepared and sequenced as part of the EMP, but did use the [EMP protocols for extraction and sequencing](http://www.earthmicrobiome.org/emp-standard-protocols/). We may revisit have this as a required field. You can follow [issue #941](https://github.com/biocore/qiita/issues/941) for updates on this.
+* ``emp_status`` [EMP / NOT_EMP / EMP_Processed] :small_blue_diamond: EMP: samples are prepared and sequenced as part of the [Earth Microbiome Project (EMP)](www.earthmicrobiome.org); NOT_EMP: samples are not prepared and sequenced as part of the EMP; EMP_Processed: samples are not prepared and sequenced as part of the EMP, but did use the [EMP protocols for extraction and sequencing](http://www.earthmicrobiome.org/emp-standard-protocols/).
 * ``center_name`` free text: name of sequencing facility
-* ``run_prefix`` free text: name of your sequence file without the suffix (for example, ``seqs.fna`` becomes ``seqs``, and ``my-data.fastq`` becomes ``my-data``) We may revisit have this as a required field. You can follow [issue #941](https://github.com/biocore/qiita/issues/941) for updates on this.
+* ``run_prefix`` :small_blue_diamond: free text: name of your sequence file without the suffix (for example, ``seqs.fna`` becomes ``seqs``, and ``my-data.fastq`` becomes ``my-data``)
 * ``platform``
 * ``library_construction_protocol``
 * ``experiment_design_description``
 * ``center_project_name``
 
+# Notes
+:small_orange_diamond:  Currently, this must have a decimal point, so ``40.0`` is ok, but ``40`` is not ok. We may relax this restriction, follow [issue #938](https://github.com/biocore/qiita/issues/938) to track progress on this.
+
+:small_blue_diamond: We may revisit having this as a required field. You can follow [issue #941](https://github.com/biocore/qiita/issues/941) for updates on this.
