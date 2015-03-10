@@ -1,10 +1,10 @@
-# sample template
+# Sample template
 
-NC: name change (will not exist as a field anymore, or will be replaced with another field, see #941)
-D: deprecated requirement (will not be required any more, see #941)
-DE: deprecated existence (this will go away)
-S: required for stand-alone Qiita
-E: required for EBI submission (and therefore required for centralized Qiita (public))
+* NC: name change (will not exist as a field anymore, or will be replaced with another field, see #941)
+* D: deprecated requirement (will not be required any more, see #941)
+* DE: deprecated existence (this will go away)
+* S: required for stand-alone Qiita
+* E: required for EBI submission (and therefore required for centralized Qiita (public))
 
 Required fields
 ---------------
