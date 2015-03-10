@@ -28,9 +28,9 @@ Required fields
 * ``center_name`` free text: name of sequencing facility
 * ``run_prefix`` :small_blue_diamond: free text: name of your sequence file without the suffix (for example, ``seqs.fna`` becomes ``seqs``, and ``my-data.fastq`` becomes ``my-data``)
 * ``platform`` [Illumina / FLX / Titanium ] : Illumina: sequencing data was generated on an Illumina platform; FLX: sequencing data was generated with 454 FLX; Titanium: sequencing data was generated with 454 Titanium. 
-* ``library_construction_protocol`` (free text) brief description or reference to the protocol that was used for preparing this amplicon libraries, usually this includes what genomic region was targeted such as *16S*, *ITS*, *18S*, etc., 
-* ``experiment_design_description``
-* ``center_project_name``
+* ``library_construction_protocol`` (free text) brief description or reference to the protocol that was used for preparing this amplicon library starting from DNA, usually this includes what genomic region was targeted such as *16S*, *ITS*, *18S*, etc.
+* ``experiment_design_description`` (free text) High-level description of the study (for example, *A longitudinal study of the gut microbiome of two human subjects*)
+* ``center_project_name`` (free text) The project name, as used by the sequencing center. 
 
 # Footnotes
 
