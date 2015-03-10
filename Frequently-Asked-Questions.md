@@ -2,7 +2,7 @@
 
 **Where do I upload my data?**
 
-http://qiita.colorado.edu/ — you can create an account there.
+http://qiita.microbio.me (you'll need to create a free account)
 
 **Who should I email for help?**
 
