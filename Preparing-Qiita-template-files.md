@@ -8,7 +8,7 @@ Required fields
 | ``sample_name`` | free text with restrictions :small_red_triangle_down: | the primary key, must be unique |
 | ``sample_type`` | free text | description of the type of sample |
 | ``description`` | free text | description of the sample |
-| ``collection_timestamp`` | ``mm/dd/yy hh:mm`` :red_circle: | date and time with time in 24-hour format |
+| ``collection_timestamp`` | ``mm/dd/yy hh:mm`` :black_small_square: | date and time with time in 24-hour format |
 | ``has_physical_specimen`` | ``y`` or ``n`` | is there still physical sample (e.g., soil, not DNA) available? |
 | ``has_extracted_data`` | ``y`` or ``n`` | has DNA already been extracted for this sample? |
 | ``physical_location`` | free text | where you would go to find physical sample or DNA, regardless of whether it is still available or not |
@@ -40,7 +40,7 @@ Required fields
 
 :small_red_triangle_down: Allowed characters are alphabetic ``[A-Za-z]``, numeric ``[0-9]``, and periods ``.``.  
 
-:red_circle: This format may change, follow [issue #954](https://github.com/biocore/qiita/issues/954) for details.
+:black_small_square: This format may change, follow [issue #954](https://github.com/biocore/qiita/issues/954) for details.
 
 :small_orange_diamond:  Currently, this must have a decimal point, so ``40.0`` is ok, but ``40`` is not ok. We may relax this restriction, follow [issue #938](https://github.com/biocore/qiita/issues/938) to track progress on this.
 
