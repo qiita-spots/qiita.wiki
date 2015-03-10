@@ -8,7 +8,7 @@ Required fields
 | ``sample_name`` | free text with restrictions :small_red_triangle_down: | the primary key, must be unique |
 | ``sample_type`` | free text | description of the type of sample |
 | ``description`` | free text | description of the sample |
-| ``collection_timestamp`` | mm/dd/yy hh:mm :red_circle: | date and time with time in 24-hour format |
+| ``collection_timestamp`` | ``mm/dd/yy hh:mm`` :red_circle: | date and time with time in 24-hour format |
 | ``has_physical_specimen`` | ``y`` or ``n`` | is there still physical sample (e.g., soil, not DNA) available? |
 | ``has_extracted_data`` | ``y`` or ``n`` | has DNA already been extracted for this sample? |
 | ``physical_location`` | free text | where you would go to find physical sample or DNA, regardless of whether it is still available or not |
