@@ -21,3 +21,8 @@ prep template
 
 Required fields
 ---------------
+* ``sample_name`` (primary key, must be unique)
+* Sequencing information: for examples, see [Caporaso et al., (2012) Supplementary File 1](http://www.nature.com/ismej/journal/v6/n8/extref/ismej20128x2.txt).
+ * ``barcode`` IUPAC characters indicating the barcode sequence
+ * ``primer`` IUPAC characters indicating the primer sequence (this is usually the forward primer)
+ * ``linker`` IUPAC characters indicating the linker sequence (the linker sequence associated with the ``primer`` entry above)
