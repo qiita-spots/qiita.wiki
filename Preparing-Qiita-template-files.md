@@ -26,8 +26,8 @@ This file is used during demultiplexing and EBI submissions.
 Required fields
 ---------------
 
-| Field name | Format | Description | Notes | Required for |
-|------------|--------|-------------|-------|--------------|
+| Field name | Format | Description | Notes |
+|------------|--------|-------------|-------|
 | ``sample_name`` | free text with restrictions | The primary key, must be unique. Allowed characters are alphabetic ``[A-Za-z]``, numeric ``[0-9]``, and periods ``.``. | S, [NC-#941](https://github.com/biocore/qiita/issues/941) |
 | ``barcode`` | IUPAC characters | The barcode sequence ([examples](http://www.nature.com/ismej/journal/v6/n8/extref/ismej20128x2.txt)). | [D-#941](https://github.com/biocore/qiita/issues/941) |
 | ``primer``  | IUPAC characters | The primer sequence (this is usually the forward primer; [examples](http://www.nature.com/ismej/journal/v6/n8/extref/ismej20128x2.txt)). | E |
