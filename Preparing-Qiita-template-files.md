@@ -1,13 +1,23 @@
-# Sample template
+We define two sets of required fields for the *sample template* and *prep template* files. First the fields that are required for *standalone Qiita*, and second the fields that are required for *centralized Qiita* (i.e., what is required for depositing to our Qiita database). The requirements for *standalone Qiita* are designed to be minimally invasive: users can quickly get up and running with whatever they want, including effectively no sample metadata at all (though we of course don't recommend that, but this is running on a user's system, so it should be possible to provide only what is strictly necessary for Qiita to run). The requirements for *centralized Qiita* are largely driven by what is required for submission of data to EBI. 
 
-Required fields
----------------
+We are in the process of relaxing our requirements and fixing some issues with the requirements for all of these fields. To facilitate using Qiita while these changes are being made, all entries in the tables below are annotated with notes, and many are linked to specific issues in the issue tracker that you can review to track progress on the changes. The abbreviations used are as follows:
+
+* NC: name change (will not exist as a field anymore, or will be replaced with another field, see #941)
+* D: deprecated requirement (will not be required any more, see #941)
+* DE: deprecated existence (this will go away completely)
+* S: required for stand-alone Qiita
+* E: required for EBI submission (and therefore required for centralized Qiita (public))
+* F: possible format change
+
+## Sample template
 
 This file is used during diversity analysis and EBI submissions.
 
+### Required fields
+
 | Field name | Format | Description | Notes |
 |------------|--------|-------------|-------|
-| ``sample_name`` | free text with restrictions | The primary key, must be unique. Allowed characters are alphabetic ``[A-Za-z]``, numeric ``[0-9]``, and periods ``.``. | S, [NC-#941](https://github.com/biocore/qiita/issues/941) |
+| ``sample_name`` | free text with restrictions | The primary key, must be unique. Allowed characters are alphabetic ``[A-Za-z]``, numeric ``[0-9]``, and periods ``.``. | S, E, [NC-#941](https://github.com/biocore/qiita/issues/941) |
 | ``sample_type`` | free text | Description of the type of sample. | [D-#941](https://github.com/biocore/qiita/issues/941) |
 | ``description`` | free text | Description of the sample. | [D-#941](https://github.com/biocore/qiita/issues/941) |
 | ``collection_timestamp`` | ``mm/dd/yy hh:mm`` | Date and time with time in 24-hour format. | E [F-#954](https://github.com/biocore/qiita/issues/954) |
@@ -19,16 +29,15 @@ This file is used during diversity analysis and EBI submissions.
 | ``host_subject_id`` | free text | An identifier for the "host". Should be specific to a host, and can be a one-to-many relationship with samples. If this is not a host-associated study, this can be an identifier for a replicate, or can be the same as ``sample_name``. | [D-#941](https://github.com/biocore/qiita/issues/941) | 
 | ``required_sample_info_status`` | ``in_preparation`` or ``received`` or ``running`` or ``completed`` | The current status of the sequencing: <br> ``in_preparation``: in the process of collecting samples or preparing samples for sequencing; <br> ``received``: samples have been received at the sequencing center; <br> ``running``: the sequencing run is in process; <br> ``completed``: sequencing has been completed. | [DE-#941](https://github.com/biocore/qiita/issues/941) |
 
-# prep template
+## prep template
 
 This file is used during demultiplexing and EBI submissions.
 
-Required fields
----------------
+### Required fields
 
 | Field name | Format | Description | Notes |
 |------------|--------|-------------|-------|
-| ``sample_name`` | free text with restrictions | The primary key, must be unique. Allowed characters are alphabetic ``[A-Za-z]``, numeric ``[0-9]``, and periods ``.``. | S, [NC-#941](https://github.com/biocore/qiita/issues/941) |
+| ``sample_name`` | free text with restrictions | The primary key, must be unique. Allowed characters are alphabetic ``[A-Za-z]``, numeric ``[0-9]``, and periods ``.``. | S, E, [NC-#941](https://github.com/biocore/qiita/issues/941) |
 | ``barcode`` | IUPAC characters | The barcode sequence ([examples](http://www.nature.com/ismej/journal/v6/n8/extref/ismej20128x2.txt)). | [D-#941](https://github.com/biocore/qiita/issues/941) |
 | ``primer``  | IUPAC characters | The primer sequence (this is usually the forward primer; [examples](http://www.nature.com/ismej/journal/v6/n8/extref/ismej20128x2.txt)). | E |
 | ``linker``  | IUPAC characters | The linker sequence (the linker sequence associated with the ``primer`` entry above; [examples](http://www.nature.com/ismej/journal/v6/n8/extref/ismej20128x2.txt)). | [D-#941](https://github.com/biocore/qiita/issues/941) |
@@ -40,11 +49,3 @@ Required fields
 | ``experiment_design_description`` | free text|  High-level description of the study (for example, *A longitudinal study of the gut microbiome of two human subjects*). | E |
 | ``center_project_name`` | free text | The project name, as used by the sequencing center. | [DE-#941](https://github.com/biocore/qiita/issues/941) |
 
-# Abbreviations
-
-* NC: name change (will not exist as a field anymore, or will be replaced with another field, see #941)
-* D: deprecated requirement (will not be required any more, see #941)
-* DE: deprecated existence (this will go away completely)
-* S: required for stand-alone Qiita
-* E: required for EBI submission (and therefore required for centralized Qiita (public))
-* F: possible format change
