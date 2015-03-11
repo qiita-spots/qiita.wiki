@@ -2,12 +2,12 @@ We define two sets of required fields for the *sample template* and *prep templa
 
 We are in the process of relaxing our requirements and fixing some issues with the requirements for all of these fields. To facilitate using Qiita while these changes are being made, all entries in the tables below are annotated with notes, and many are linked to specific issues in the issue tracker that you can review to track progress on the changes. The abbreviations used are as follows:
 
-* NC: name change (will not exist as a field anymore, or will be replaced with another field, see #941)
-* D: deprecated requirement (will not be required any more, see #941)
-* DE: deprecated existence (this will go away completely)
-* S: required for stand-alone Qiita
-* E: required for EBI submission (and therefore required for centralized Qiita (public))
-* F: possible format change
+* NC: name change (field name will be changed)
+* D: deprecated requirement (will not be required for stand-alone Qiita any more, though may still be required for centralized Qiita)
+* DE: deprecated existence (Qiita will not know about this field at all anymore)
+* S: will still be required for stand-alone Qiita
+* E: will still be required for centralized Qiita for and EBI submission in standalone Qiita
+* F: a format change is being discussed or is planned
 
 ## Sample template
 
