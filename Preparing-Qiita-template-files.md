@@ -34,7 +34,7 @@ Required fields
 
 | Field name | Format | Description | Notes | Required for |
 |------------|--------|-------------|-------|--------------|
-| ``sample_name`` | free text with restrictions | The primary key, must be unique. | :small_red_triangle_down: | S |
+| ``sample_name`` | free text with restrictions | The primary key, must be unique. | :small_red_triangle_down: | S, NC |
 | ``barcode`` | IUPAC characters | The barcode sequence. | :small_red_triangle: | D |
 | ``primer``  | IUPAC characters | The primer sequence (this is usually the forward primer). | :small_red_triangle: | E |
 | ``linker``  | IUPAC characters | The linker sequence (the linker sequence associated with the ``primer`` entry above). | :small_red_triangle: | D |
