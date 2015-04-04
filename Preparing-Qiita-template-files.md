@@ -49,3 +49,6 @@ This file is used during demultiplexing and EBI submissions.
 | ``experiment_design_description`` | free text|  High-level description of the study (for example, *A longitudinal study of the gut microbiome of two human subjects*). | E |
 | ``center_project_name`` | free text | The project name, as used by the sequencing center. | [DE-#941](https://github.com/biocore/qiita/issues/941) |
 
+
+## Example files
+You can download an example sample template and prep template from [here](ftp://ftp.microbio.me/pub/qiita/sample_prep_template_examples.tgz)
