@@ -21,7 +21,7 @@ These are the columns required for successfully submit your data to EBI:
 
 ### Required fields for centralized Qiita
 
-These are the columns required if you want to make your date public at the centralized [Qiita server](http://qiita.ucsd.edu):
+These are the columns required if you want to make your date public at the centralized [Qiita server](http://qiita.microbio.me):
 
 | Field name | Format | Description |
 |------------|--------|-------------|
